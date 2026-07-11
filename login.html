@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - MediaStream 原型</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-container">
+    <div class="auth-card">
+        <h2><i class="fas fa-play"></i> MediaStream</h2>
+        <div id="loginForm">
+            <h3>登录（演示）</h3>
+            <input type="text" id="loginUsername" class="input" placeholder="用户名">
+            <input type="password" id="loginPassword" class="input" placeholder="密码" style="margin-top:12px;">
+            <button id="loginBtn" class="btn" style="width:100%; margin-top:16px;">登录</button>
+            <p class="text-center" style="margin-top:16px; color:var(--text-muted);">
+                <a href="#" id="showRegister">没有账号？注册</a>
+            </p>
+        </div>
+        <div id="registerForm" class="hidden">
+            <h3>注册（演示）</h3>
+            <input type="text" id="regUsername" class="input" placeholder="用户名">
+            <input type="password" id="regPassword" class="input" placeholder="密码" style="margin-top:12px;">
+            <select id="regRole" class="input" style="margin-top:12px;">
+                <option value="viewer">👀 观众</option>
+                <option value="creator">🎥 创作者</option>
+                <option value="admin">🔧 管理员</option>
+            </select>
+            <button id="registerBtn" class="btn" style="width:100%; margin-top:16px;">注册</button>
+            <p class="text-center" style="margin-top:16px; color:var(--text-muted);">
+                <a href="#" id="showLogin">已有账号？登录</a>
+            </p>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script>
+        // 表单切换
+        document.getElementById('showRegister').addEventListener('click', e => {
+            e.preventDefault();
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        });
+        document.getElementById('showLogin').addEventListener('click', e => {
+            e.preventDefault();
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        });
+
+        // 登录按钮
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const result = login(username, password);
+            if (result.success) {
+                window.location.href = 'index.html';
+            } else {
+                alert(result.error);
+            }
+        });
+
+        // 注册按钮
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const role = document.getElementById('regRole').value;
+            const res = register(username, password, role);
+            if (res.success) {
+                alert('注册成功（演示），请登录');
+                document.getElementById('showLogin').click();
+            }
+        });
+    </script>
+</body>
+</html>

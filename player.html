@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>播放器 - MediaStream 原型</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-play"></i> MediaStream</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-film"></i> <span>视频库</span></a>
+            <a href="upload.html"><i class="fas fa-upload"></i> <span>上传</span></a>
+            <a href="room.html"><i class="fas fa-users"></i> <span>一起看</span></a>
+            <a href="profile.html"><i class="fas fa-user"></i> <span>个人</span></a>
+            <button id="logoutBtn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> 退出</button>
+        </div>
+    </header>
+    <div class="main-container">
+        <div class="player-wrapper">
+            <video id="videoPlayer" controls crossorigin="anonymous" style="width:100%; border-radius:12px;"></video>
+            <div class="video-info">
+                <h2 id="videoTitle"></h2>
+                <p>上传者：<a href="#" id="uploaderLink"></a></p>
+                <div class="video-actions">
+                    <select id="qualitySelector" class="input" style="width:auto;">
+                        <option value="">默认清晰度</option>
+                    </select>
+                    <button id="pipBtn" class="btn-secondary"><i class="fas fa-window-restore"></i> 画中画</button>
+                    <button id="pureModeBtn" class="btn-secondary"><i class="fas fa-eye"></i> 纯净模式</button>
+                </div>
+            </div>
+            <div class="comment-section">
+                <h3><i class="fas fa-comments"></i> 时间戳评论</h3>
+                <div id="commentList"></div>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <input type="text" id="commentText" class="input" placeholder="输入评论...">
+                    <button id="sendCommentBtn" class="btn">发送</button>
+                </div>
+            </div>
+            <div style="margin-top:24px;">
+                <h3><i class="fas fa-sticky-note"></i> 播放笔记</h3>
+                <div id="noteList"></div>
+                <textarea id="noteText" class="input" style="height:60px; margin-top:8px;" placeholder="记录此时的想法..."></textarea>
+                <button id="addNoteBtn" class="btn" style="margin-top:8px;">添加笔记</button>
+                <button id="exportNotesBtn" class="btn-secondary" style="margin-top:8px;">导出 TXT</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/player.js"></script>
+</body>
+</html>

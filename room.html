@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一起看 - MediaStream 原型</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-play"></i> MediaStream</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-film"></i> <span>视频库</span></a>
+            <a href="upload.html"><i class="fas fa-upload"></i> <span>上传</span></a>
+            <a href="room.html" class="active"><i class="fas fa-users"></i> <span>一起看</span></a>
+            <a href="profile.html"><i class="fas fa-user"></i> <span>个人</span></a>
+            <button id="logoutBtn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> 退出</button>
+        </div>
+    </header>
+    <div class="main-container">
+        <div class="card">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button id="createRoomBtn" class="btn"><i class="fas fa-plus-circle"></i> 创建房间</button>
+                <input type="text" id="roomIdInput" class="input" placeholder="输入房间号" style="width:150px;">
+                <button id="joinRoomBtn" class="btn-secondary">加入</button>
+                <button id="closeRoomBtn" class="btn-danger hidden">关闭房间</button>
+                <span id="roomStatus" style="margin-left:10px;"></span>
+            </div>
+        </div>
+        <div style="margin-top:20px;">
+            <video id="roomVideoPlayer" controls style="width:100%; max-height:60vh; border-radius:12px; background:#000;"></video>
+        </div>
+        <div class="card" style="margin-top:20px;">
+            <h3><i class="fas fa-comments"></i> 讨论区（演示）</h3>
+            <div class="chat-box" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" class="input" placeholder="输入消息...">
+                <button id="sendChatBtn" class="btn">发送</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/room.js"></script>
+</body>
+</html>

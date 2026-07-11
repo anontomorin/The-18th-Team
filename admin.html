@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - MediaStream 原型</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-play"></i> MediaStream</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-film"></i> <span>视频库</span></a>
+            <a href="upload.html"><i class="fas fa-upload"></i> <span>上传</span></a>
+            <a href="room.html"><i class="fas fa-users"></i> <span>一起看</span></a>
+            <a href="admin.html" class="active"><i class="fas fa-shield-alt"></i> <span>管理</span></a>
+            <button id="logoutBtn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> 退出</button>
+        </div>
+    </header>
+    <div class="main-container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2><i class="fas fa-tasks"></i> 全部视频</h2>
+            <button id="genInviteBtn" class="btn-secondary"><i class="fas fa-key"></i> 生成邀请码</button>
+        </div>
+        <div id="inviteDisplay" style="color: var(--primary); margin-bottom:16px;"></div>
+        <div class="video-grid" id="adminVideoGrid"></div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

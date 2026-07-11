@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传视频 - MediaStream 原型</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-play"></i> MediaStream</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-film"></i> <span>视频库</span></a>
+            <a href="upload.html" class="active"><i class="fas fa-upload"></i> <span>上传</span></a>
+            <a href="room.html"><i class="fas fa-users"></i> <span>一起看</span></a>
+            <a href="profile.html"><i class="fas fa-user"></i> <span>个人</span></a>
+            <button id="logoutBtn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> 退出</button>
+        </div>
+    </header>
+    <div class="main-container">
+        <div class="upload-container card">
+            <h2><i class="fas fa-cloud-upload-alt"></i> 上传视频（演示）</h2>
+            <div style="margin-top:20px;">
+                <label>视频文件 *</label>
+                <input type="file" id="videoFile" accept="video/*" class="input">
+            </div>
+            <div style="margin-top:12px;">
+                <label>标题</label>
+                <input type="text" id="videoTitle" class="input" placeholder="输入标题（可选）">
+            </div>
+            <div style="margin-top:12px;">
+                <label>封面图片（可选）</label>
+                <input type="file" id="coverFile" accept="image/*" class="input">
+            </div>
+            <div style="margin-top:12px;">
+                <label><input type="checkbox" id="isPrivate"> 私密视频</label>
+            </div>
+            <button id="uploadBtn" class="btn" style="margin-top:16px; width:100%;">开始上传</button>
+            <div class="progress-bar-wrapper hidden" id="progressWrapper">
+                <div class="progress-bar-inner" id="progressBar"></div>
+            </div>
+            <p id="uploadStatus" style="margin-top:12px; color: var(--text-muted);"></p>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>
